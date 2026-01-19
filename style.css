@@ -1,0 +1,276 @@
+/* --- Base --- */
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Montserrat', sans-serif;
+    overflow: hidden;
+    background-color: #111;
+}
+
+/* --- Fondo --- */
+.bg-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('img/lavandas.png'); /* TU IMAGEN */
+    background-size: cover;
+    background-position: center;
+    filter: blur(10px);
+    transform: scale(1.1);
+    z-index: 0;
+}
+
+.bg-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.3);
+    z-index: 1;
+}
+
+.container {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* --- Intro Screen --- */
+#intro-screen {
+    text-align: center;
+    color: white;
+    transition: opacity 0.6s ease;
+}
+
+.intro-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem;
+    font-weight: 400;
+    font-style: italic;
+    margin-bottom: 5px;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.intro-text {
+    font-size: 1rem;
+    font-weight: 300;
+    margin-bottom: 35px;
+    letter-spacing: 1px;
+}
+
+.btn-open {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.7);
+    color: white;
+    padding: 15px 40px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    border-radius: 2px;
+}
+
+.btn-open:hover {
+    background: white;
+    color: #333;
+    transform: translateY(-2px);
+}
+
+.btn-text {
+    font-family: 'Montserrat', sans-serif;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+}
+
+/* --- Tarjeta --- */
+.card-container {
+    display: none;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-container.visible {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.invitation-card {
+    background: #fff;
+    width: 320px;
+    padding: 40px 30px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    text-align: center;
+    position: relative;
+    border: 1px solid rgba(255,255,255,0.2);
+    overflow: hidden;
+}
+
+/* Borde interno elegante */
+.invitation-card::after {
+    content: '';
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    border: 1px solid #e0e0e0;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.card-top-icon {
+    font-size: 1.5rem;
+    color: #b76e79;
+    margin-bottom: 15px;
+    position: relative;
+    z-index: 3;
+}
+
+.card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    color: #333;
+    margin: 0;
+    font-weight: 600;
+    line-height: 1;
+    position: relative;
+    z-index: 3;
+}
+
+.card-subtitle {
+    font-size: 0.65rem;
+    color: #888;
+    letter-spacing: 3px;
+    margin-top: 10px;
+    text-transform: uppercase;
+    position: relative;
+    z-index: 3;
+}
+
+.divider-line {
+    width: 40px;
+    height: 1px;
+    background-color: #b76e79;
+    margin: 25px auto;
+    position: relative;
+    z-index: 3;
+}
+
+.details-section {
+    margin: 20px 0;
+    position: relative;
+    z-index: 3;
+}
+
+.detail-block {
+    margin-bottom: 20px;
+}
+
+.label {
+    display: block;
+    font-size: 0.6rem;
+    color: #aaa;
+    letter-spacing: 1.5px;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+}
+
+.value {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    color: #222;
+    font-weight: 600;
+}
+
+.highlight {
+    color: #b76e79;
+    font-style: italic;
+}
+
+.sub-value {
+    display: block;
+    font-size: 0.75rem;
+    color: #666;
+    margin-top: 2px;
+    font-weight: 300;
+}
+
+.divider-line-short {
+    width: 10px;
+    height: 1px;
+    background-color: #ddd;
+    margin: 20px auto;
+    position: relative;
+    z-index: 3;
+}
+
+.final-message {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: #555;
+    line-height: 1.4;
+    margin: 0;
+    padding: 0 10px;
+    position: relative;
+    z-index: 3;
+}
+
+/* --- Animación de Brillitos (MEJORADA) --- */
+.sparkle-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.sparkle {
+    position: absolute;
+    width: 6px; /* Más grandes */
+    height: 6px;
+    background-color: #FFD700; /* Dorado brillante en lugar de rosa */
+    border-radius: 50%;
+    opacity: 0;
+    animation: sparkle-fade infinite ease-in-out;
+    /* Resplandor más fuerte */
+    box-shadow: 0 0 8px 2px rgba(255, 215, 0, 0.6); 
+}
+
+@keyframes sparkle-fade {
+    0% {
+        opacity: 0;
+        transform: scale(0);
+    }
+    50% {
+        opacity: 1; /* Opacidad total en el punto máximo */
+        transform: scale(1.2); 
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0);
+    }
+}
+
+/* Posiciones de los brillitos (Ajustadas) */
+.s1 { top: 12%; left: 15%; animation-duration: 2.5s; animation-delay: 0s; }
+.s2 { top: 20%; right: 10%; animation-duration: 3s; animation-delay: 1s; width: 4px; height: 4px; }
+.s3 { bottom: 25%; left: 8%; animation-duration: 3.5s; animation-delay: 1.5s; width: 7px; height: 7px; }
+.s4 { bottom: 10%; right: 20%; animation-duration: 4s; animation-delay: 0.5s; }
+.s5 { top: 45%; left: 85%; animation-duration: 3s; animation-delay: 2s; width: 5px; height: 5px; }
+.s6 { top: 8%; right: 45%; animation-duration: 2.8s; animation-delay: 1.2s; }
